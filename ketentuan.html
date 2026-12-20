@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Ketentuan Layanan - YussXy Store</title>
+    
+    <script>
+        if (localStorage.getItem('theme') !== 'light') {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
+    
+    <style>
+        :root {
+            --bg: #f5f5f5;
+            --bg-secondary: #e9e9e9;
+            --surface: #ffffff;
+            --surface-hover: #f8f8f8;
+            --text-primary: #1a1a1a;
+            --text-secondary: #525252;
+            --border: #1a1a1a;
+            --accent: #7c3aed;
+            --accent-hover: #6d28d9;
+            --warning: #f59e0b;
+            --success: #10b981;
+            --info: #3b82f6;
+            --error: #ef4444;
+            --shadow: 4px 4px 0 var(--border);
+            --shadow-sm: 2px 2px 0 var(--border);
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        .dark {
+            --bg: #171a21;
+            --bg-secondary: #14171c;
+            --surface: #1e222b;
+            --surface-hover: #272c38;
+            --text-primary: #f8f9fa;
+            --text-secondary: #b0b8c4;
+            --border: #3a4050;
+            --accent: #8b5cf6;
+            --accent-hover: #7c3aed;
+            --shadow: 4px 4px 0 rgba(0, 0, 0, 0.4);
+            --shadow-sm: 2px 2px 0 rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            line-height: 1.6;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes scrollReveal {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            animation: scrollReveal 0.6s ease-out forwards;
+        }
+
+        .app-container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 20px 16px 40px;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            padding-bottom: 16px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-img {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            object-fit: cover;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .logo-text span {
+            color: var(--accent);
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            width: 44px;
+            height: 44px;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--text-primary);
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s ease;
+        }
+
+        .icon-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0 var(--border);
+        }
+
+        .icon-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: none;
+        }
+
+        .terms-container {
+            padding: 4px 0 20px 0;
+        }
+
+        .terms-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .terms-icon {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(145deg, rgba(124,58,237,0.15), rgba(124,58,237,0.05));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 14px;
+            border: 2px solid var(--accent);
+        }
+
+        .terms-icon i {
+            font-size: 34px;
+            color: var(--accent);
+        }
+
+        .terms-header h1 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            background: linear-gradient(135deg, var(--text-primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .terms-header p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .terms-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 18px;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+            animation: scaleIn 0.5s ease-out forwards;
+            animation-delay: 0.15s;
+            opacity: 0;
+        }
+
+        .terms-warning {
+            display: flex;
+            gap: 12px;
+            padding-bottom: 16px;
+            border-bottom: 2px dashed var(--border);
+            margin-bottom: 16px;
+        }
+
+        .terms-warning i {
+            font-size: 24px;
+            color: var(--warning);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .terms-warning p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--text-primary);
+        }
+
+        .terms-warning p strong {
+            color: var(--accent);
+        }
+
+        .terms-note {
+            display: flex;
+            gap: 12px;
+        }
+
+        .terms-note i {
+            font-size: 24px;
+            color: var(--info);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .terms-note p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .terms-section {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            margin-bottom: 16px;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow);
+            animation: scaleIn 0.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        .terms-section:nth-of-type(1) {
+            animation-delay: 0.25s;
+        }
+
+        .terms-section:nth-of-type(2) {
+            animation-delay: 0.35s;
+        }
+
+        .terms-section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 14px;
+        }
+
+        .terms-section-header i {
+            font-size: 22px;
+            color: var(--accent);
+        }
+
+        .terms-section-header h2 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .terms-section-body p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .terms-section-body p strong {
+            color: var(--accent);
+        }
+
+        .terms-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .terms-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            padding: 4px 0;
+            transition: transform 0.2s ease;
+        }
+
+        .terms-list li:hover {
+            transform: translateX(4px);
+        }
+
+        .terms-list li i {
+            font-size: 20px;
+            color: var(--success);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .terms-back-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+            box-shadow: var(--shadow);
+            transition: all 0.2s ease;
+        }
+
+        .terms-back-btn:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 6px 6px 0 var(--border);
+        }
+
+        .terms-back-btn:active {
+            transform: translate(3px, 3px);
+            box-shadow: none;
+        }
+
+        @media (max-width: 480px) {
+            .terms-header h1 {
+                font-size: 21px;
+            }
+
+            .terms-card {
+                padding: 16px;
+            }
+
+            .terms-section {
+                padding: 16px;
+            }
+
+            .terms-warning p,
+            .terms-note p,
+            .terms-list li {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        
+        <div class="header">
+            <div class="logo-area">
+                <img src="image/logo/logo.jpg" alt="Logo" class="logo-img" onerror="this.src='https://placehold.co/36x36/ef4444/white?text=Y'" />
+                <div class="logo-text">YussXy<span>Store</span></div>
+            </div>
+            <div class="header-icons">
+                <button class="icon-btn" id="themeBtn">
+                    <i class="ri-moon-line" id="themeIcon"></i>
+                </button>
+                <button class="icon-btn" id="homeBtn">
+                    <i class="ri-home-4-line"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            
+            <div class="terms-container">
+                
+                <div class="terms-header">
+                    <div class="terms-icon">
+                        <i class="ri-file-text-line"></i>
+                    </div>
+                    <h1>Ketentuan Layanan</h1>
+                    <p>Baca dengan seksama sebelum melakukan pembelian</p>
+                </div>
+
+                <div class="terms-card">
+                    <div class="terms-warning">
+                        <i class="ri-information-line"></i>
+                        <p>
+                            Dengan melakukan pembelian di <strong>YussXy Store</strong> maka Anda otomatis menyetujui semua ketentuan yang berlaku dibawah ini baik Anda baca maupun tidak.
+                        </p>
+                    </div>
+                    <div class="terms-note">
+                        <i class="ri-eye-line"></i>
+                        <p>
+                            Anda diharapkan membaca semua ketentuan layanan, petunjuk dan pengumuman yang ada di sini sebelum melakukan pembelian untuk memastikan Anda mengikuti setiap perubahan pada ketentuan layanan kedepannya.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="terms-section">
+                    <div class="terms-section-header">
+                        <i class="ri-price-tag-3-line"></i>
+                        <h2>Harga</h2>
+                    </div>
+                    <div class="terms-section-body">
+                        <p>
+                            Harga yang berlaku pada <strong>YussXy Store</strong> dapat berubah sewaktu-waktu tanpa pemberitahuan terlebih dahulu.
+                        </p>
+                    </div>
+                </div>
+
+
+
+
+
+                <div class="terms-section">
+                    <div class="terms-section-header">
+                        <i class="ri-price-tag-3-line"></i>
+                        <h2>Harga</h2>
+                    </div>
+                    <div class="terms-section-body">
+                        <p>
+                            Harga yang berlaku pada <strong>YussXy Store</strong> dapat berubah sewaktu-waktu tanpa pemberitahuan terlebih dahulu.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="terms-section">
+                    <div class="terms-section-header">
+                        <i class="ri-service-line"></i>
+                        <h2>Layanan</h2>
+                    </div>
+                    <div class="terms-section-body">
+                        <ul class="terms-list">
+                            <li>
+                                <i class="ri-check-line"></i>
+                                <span>Suntik Sosmed hanya digunakan untuk membuat akun Instagram / TikTok / Whatsapp / Facebook Anda terlihat lebih populer saja.</span>
+                            </li>
+                            <li>
+                                <i class="ri-check-line"></i>
+                                <span>Kami tidak menjamin pengikut baru Anda berinteraksi dengan Anda, kami hanya menjamin bahwa Anda akan mendapatkan jumlah pengikut yang Anda beli.</span>
+                            </li>
+                            <li>
+                                <i class="ri-check-line"></i>
+                                <span>Kami tidak memberikan jaminan untuk setiap layanan akan bertahan selamanya, jumlah dapat berkurang sewaktu-waktu.</span>
+                            </li>
+                            <li>
+                                <i class="ri-check-line"></i>
+                                <span>Setiap pesanan tidak bisa dibatalkan begitu saja, kecuali dibatalkan oleh sistem/server. Pastikan link yang Anda masukkan sudah benar sesuai petunjuk.</span>
+                            </li>
+                            <li>
+                                <i class="ri-check-line"></i>
+                                <span>Jika tidak terjadi penambahan pada pesanan Anda selama 24 jam, silakan hubungi Admin dengan menyertakan <strong>ID Transaksi</strong> Anda.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+
+
+                <button class="terms-back-btn" id="backToHome">
+                    <i class="ri-home-4-line"></i>
+                    Kembali ke Beranda
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        const themeBtn = document.getElementById('themeBtn');
+        const themeIcon = document.getElementById('themeIcon');
+        const sunIcon = 'ri-sun-line';
+        const moonIcon = 'ri-moon-line';
+
+        function updateThemeIcon() {
+            const isDark = document.documentElement.classList.contains('dark');
+            themeIcon.className = isDark ? moonIcon : sunIcon;
+        }
+
+        updateThemeIcon();
+
+        themeBtn.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            updateThemeIcon();
+        });
+
+        document.getElementById('homeBtn').addEventListener('click', () => {
+            window.location.href = 'index.html';
+        });
+
+        document.getElementById('backToHome').addEventListener('click', () => {
+            window.location.href = 'index.html';
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.terms-section').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>
