@@ -32,8 +32,8 @@
       osc.type = name === 'Error' ? 'triangle' : 'sine';
       osc.frequency.value = note[0];
      gain.gain.setValueAtTime(0.0001, start);
-      gain.gain.exponentialRampToValueAtTime(0.42, start + 0.012);
-      gain.gain.exponentialRampToValueAtTime(0.0001, start + note[2]);
+gain.gain.exponentialRampToValueAtTime(7.0, start + 0.012);
+gain.gain.exponentialRampToValueAtTime(0.0001, start + note[2]);
       osc.connect(gain);
       gain.connect(audio.destination);
       osc.start(start);
@@ -46,9 +46,9 @@
     lastResult = Date.now();
     window.playSound(name);
     if (navigator.vibrate) {
-      if (name === 'Error') navigator.vibrate([90, 50, 90, 50, 120]);
-      else if (name === 'Success' || name === 'Complete') navigator.vibrate([40, 30, 70]);
-      else navigator.vibrate(35);
+      if (name === 'Error') navigator.vibrate([150, 60, 150, 60, 200]);
+else if (name === 'Success' || name === 'Complete') navigator.vibrate([60, 40, 100]);
+else navigator.vibrate(60);
     }
   }
 
