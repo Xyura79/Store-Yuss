@@ -1,564 +1,740 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>Ketentuan Layanan - YussXy Store</title>
-    
-    <script>
-        if (localStorage.getItem('theme') !== 'light') {
-            document.documentElement.classList.add('dark');
-        }
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#171a21">
+<title>Ketentuan Layanan - YussXy Store</title>
+<link rel="manifest" href="manifest.json">
+<script>
+if(localStorage.getItem('theme')!=='light'){
+document.documentElement.classList.add('dark');
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
 
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
-    
-    <style>
-        :root {
-            --bg: #f5f5f5;
-            --bg-secondary: #e9e9e9;
-            --surface: #ffffff;
-            --surface-hover: #f8f8f8;
-            --text-primary: #1a1a1a;
-            --text-secondary: #525252;
-            --border: #1a1a1a;
-            --accent: #7c3aed;
-            --accent-hover: #6d28d9;
-            --warning: #f59e0b;
-            --success: #10b981;
-            --info: #3b82f6;
-            --error: #ef4444;
-            --shadow: 4px 4px 0 var(--border);
-            --shadow-sm: 2px 2px 0 var(--border);
-            --radius: 12px;
-            --radius-sm: 8px;
-        }
+<style>
+:root{
+--bg:#fcfcfc;
+--grid:#ebebeb;
+--black:#0f172a;
+--yellow:#fde047;
+--purple:#a855f7;
+--red:#ef4444;
+--green:#25d366;
+--surface:#fcfcfc;
+--border:#0f172a;
+--shadow:#0f172a;
+--muted:#64748b;
+}
 
-        .dark {
-            --bg: #171a21;
-            --bg-secondary: #14171c;
-            --surface: #1e222b;
-            --surface-hover: #272c38;
-            --text-primary: #f8f9fa;
-            --text-secondary: #b0b8c4;
-            --border: #3a4050;
-            --accent: #8b5cf6;
-            --accent-hover: #7c3aed;
-            --shadow: 4px 4px 0 rgba(0, 0, 0, 0.4);
-            --shadow-sm: 2px 2px 0 rgba(0, 0, 0, 0.4);
-        }
+html.dark{
+--bg:#171a21;
+--grid:#232834;
+--black:#e7ecf5;
+--surface:#1f2430;
+--border:#3a4152;
+--shadow:#0a0d13;
+--muted:#8b95a8;
+}
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
+-webkit-user-select:none;
+user-select:none;
+-webkit-touch-callout:none;
+}
 
-        html {
-            scroll-behavior: smooth;
-        }
+html,body{
+overscroll-behavior:none;
+touch-action:pan-y;
+}
 
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg);
-            color: var(--text-primary);
-            min-height: 100vh;
-            transition: background-color 0.3s ease, color 0.3s ease;
-            line-height: 1.6;
-        }
+html{
+background:var(--bg);
+transition:background .3s ease;
+}
 
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(24px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+body{
+font-family:'Plus Jakarta Sans','Segoe UI',Arial,sans-serif;
+background:var(--bg);
+color:var(--black);
+line-height:1.5;
+min-height:100vh;
+overflow-x:hidden;
+transition:background .3s ease,color .3s ease;
+-webkit-font-smoothing:antialiased;
+}
 
-        @keyframes scaleIn {
-            from {
-                opacity: 0;
-                transform: scale(0.96);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
+body::before{
+content:"";
+position:fixed;
+inset:0;
+z-index:0;
+pointer-events:none;
+background-image:
+linear-gradient(to right,var(--grid) 1px,transparent 1px),
+linear-gradient(to bottom,var(--grid) 1px,transparent 1px);
+background-size:40px 40px;
+opacity:.65;
+}
 
-        @keyframes scrollReveal {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+button{
+font:inherit;
+cursor:pointer;
+color:var(--black);
+}
 
-        .reveal {
-            opacity: 0;
-            animation: scrollReveal 0.6s ease-out forwards;
-        }
+img{
+-webkit-user-drag:none;
+pointer-events:none;
+}
 
-        .app-container {
-            max-width: 480px;
-            margin: 0 auto;
-            padding: 20px 16px 40px;
-            opacity: 0;
-            animation: fadeInUp 0.6s ease-out forwards;
-        }
+.app{
+position:relative;
+z-index:1;
+max-width:480px;
+margin:0 auto;
+padding:0 10px calc(75px + env(safe-area-inset-bottom));
+animation:enter .5s cubic-bezier(.2,.9,.3,1) both;
+}
 
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 32px;
-            padding-bottom: 16px;
-        }
+.leave{
+animation:leave .25s ease forwards;
+}
 
-        .logo-area {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+/* HEADER */
 
-        .logo-img {
-            width: 36px;
-            height: 36px;
-            border-radius: var(--radius-sm);
-            object-fit: cover;
-            border: 2px solid var(--border);
-            box-shadow: var(--shadow-sm);
-        }
+.bar{
+position:sticky;
+top:0;
+z-index:10;
+display:flex;
+align-items:center;
+gap:8px;
+margin:0 -10px;
+padding:calc(8px + env(safe-area-inset-top)) 10px 8px;
+background:var(--surface);
+border-bottom:2px solid var(--border);
+box-shadow:0 2px 0 var(--shadow);
+transition:background .3s,border-color .3s;
+}
 
-        .logo-text {
-            font-size: 18px;
-            font-weight: 800;
-            color: var(--text-primary);
-        }
+.bar h2{
+flex:1;
+font-size:12px;
+font-weight:900;
+letter-spacing:-.3px;
+}
 
-        .logo-text span {
-            color: var(--accent);
-        }
+.prog{
+position:absolute;
+left:0;
+bottom:-2px;
+height:2px;
+width:100%;
+background:var(--purple);
+transform-origin:left;
+transform:scaleX(0);
+}
 
-        .header-icons {
-            display: flex;
-            gap: 8px;
-        }
+button{
+position:relative;
+overflow:hidden;
+background:var(--surface);
+border:1.5px solid var(--border);
+border-radius:6px;
+box-shadow:2px 2px 0 var(--shadow);
+transition:transform .12s,box-shadow .12s,background .3s;
+}
 
-        .icon-btn {
-            width: 44px;
-            height: 44px;
-            background: var(--surface);
-            border: 2px solid var(--border);
-            border-radius: var(--radius-sm);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            color: var(--text-primary);
-            cursor: pointer;
-            box-shadow: var(--shadow-sm);
-            transition: all 0.2s ease;
-        }
+button:active{
+transform:translate(2px,2px);
+box-shadow:0 0 0 var(--shadow);
+}
 
-        .icon-btn:hover {
-            transform: translate(-2px, -2px);
-            box-shadow: 4px 4px 0 var(--border);
-        }
+.ib{
+width:30px;
+height:30px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:15px;
+flex-shrink:0;
+}
 
-        .icon-btn:active {
-            transform: translate(2px, 2px);
-            box-shadow: none;
-        }
+/* RIPPLE */
 
-        .terms-container {
-            padding: 4px 0 20px 0;
-        }
+.rip{
+position:absolute;
+border-radius:50%;
+background:currentColor;
+opacity:.2;
+transform:scale(0);
+animation:rip .5s ease-out forwards;
+pointer-events:none;
+}
 
-        .terms-header {
-            text-align: center;
-            margin-bottom: 28px;
-        }
+/* HERO */
 
-        .terms-icon {
-            width: 72px;
-            height: 72px;
-            background: linear-gradient(145deg, rgba(124,58,237,0.15), rgba(124,58,237,0.05));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 14px;
-            border: 2px solid var(--accent);
-        }
+.hero{
+position:relative;
+text-align:center;
+padding:19px 0 15px;
+}
 
-        .terms-icon i {
-            font-size: 34px;
-            color: var(--accent);
-        }
+.orbit{
+position:relative;
+width:82px;
+height:82px;
+margin:0 auto 11px;
+}
 
-        .terms-header h1 {
-            font-size: 24px;
-            font-weight: 800;
-            margin-bottom: 6px;
-            background: linear-gradient(135deg, var(--text-primary), var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+.orbit img{
+position:absolute;
+inset:15px;
+width:52px;
+height:52px;
+object-fit:cover;
+border-radius:7px;
+border:1.5px solid var(--border);
+box-shadow:2px 2px 0 var(--shadow);
+animation:float 4s ease-in-out infinite;
+}
 
-        .terms-header p {
-            font-size: 14px;
-            color: var(--text-secondary);
-        }
+.ring{
+position:absolute;
+inset:0;
+border-radius:50%;
+border:2px solid transparent;
+border-top-color:var(--border);
+border-bottom-color:var(--purple);
+animation:spin 8s linear infinite;
+}
 
-        .terms-card {
-            background: var(--surface);
-            border-radius: var(--radius);
-            padding: 20px;
-            margin-bottom: 18px;
-            border: 2px solid var(--border);
-            box-shadow: var(--shadow);
-            animation: scaleIn 0.5s ease-out forwards;
-            animation-delay: 0.15s;
-            opacity: 0;
-        }
+.star{
+position:absolute;
+color:var(--purple);
+font-style:normal;
+font-size:15px;
+animation:twinkle 2.2s ease-in-out infinite;
+}
 
-        .terms-warning {
-            display: flex;
-            gap: 12px;
-            padding-bottom: 16px;
-            border-bottom: 2px dashed var(--border);
-            margin-bottom: 16px;
-        }
+h1{
+font-size:18px;
+font-weight:900;
+line-height:1.25;
+letter-spacing:-.6px;
+}
 
-        .terms-warning i {
-            font-size: 24px;
-            color: var(--warning);
-            flex-shrink: 0;
-            margin-top: 2px;
-        }
+.hero p{
+color:var(--muted);
+font-size:9px;
+font-weight:600;
+margin-top:4px;
+}
 
-        .terms-warning p {
-            font-size: 14px;
-            line-height: 1.7;
-            color: var(--text-primary);
-        }
+/* CARDS */
 
-        .terms-warning p strong {
-            color: var(--accent);
-        }
+.card{
+position:relative;
+background:var(--surface);
+border:1.5px solid var(--border);
+border-radius:7px;
+box-shadow:2px 2px 0 var(--shadow);
+padding:10px;
+margin-bottom:9px;
+font-size:10px;
+font-weight:500;
+color:var(--muted);
+transition:background .3s,border-color .3s,color .3s;
+}
 
-        .terms-note {
-            display: flex;
-            gap: 12px;
-        }
+.card b{
+color:var(--black);
+font-weight:800;
+}
 
-        .terms-note i {
-            font-size: 24px;
-            color: var(--info);
-            flex-shrink: 0;
-            margin-top: 2px;
-        }
+.head{
+display:flex;
+align-items:center;
+gap:6px;
+font-size:11px;
+font-weight:900;
+color:var(--black);
+margin-bottom:5px;
+}
 
-        .terms-note p {
-            font-size: 14px;
-            line-height: 1.7;
-            color: var(--text-secondary);
-        }
+.head i{
+color:var(--purple);
+font-size:16px;
+}
 
-        .terms-section {
-            background: var(--surface);
-            border-radius: var(--radius);
-            padding: 18px 20px;
-            margin-bottom: 16px;
-            border: 2px solid var(--border);
-            box-shadow: var(--shadow);
-            animation: scaleIn 0.5s ease-out forwards;
-            opacity: 0;
-        }
+.warn{
+background:linear-gradient(135deg,#fef3c7,#fffbeb);
+border-color:#d97706;
+color:#78350f;
+}
 
-        .terms-section:nth-of-type(1) {
-            animation-delay: 0.25s;
-        }
+.warn .head{
+color:#92400e;
+}
 
-        .terms-section:nth-of-type(2) {
-            animation-delay: 0.35s;
-        }
+.warn .head i{
+color:#d97706;
+}
 
-        .terms-section-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding-bottom: 14px;
-            border-bottom: 2px solid var(--border);
-            margin-bottom: 14px;
-        }
+.warn b{
+color:#78350f;
+}
 
-        .terms-section-header i {
-            font-size: 22px;
-            color: var(--accent);
-        }
+html.dark .warn{
+background:rgba(245,158,11,.12);
+border-color:#f59e0b;
+color:#fde68a;
+}
 
-        .terms-section-header h2 {
-            font-size: 17px;
-            font-weight: 700;
-            color: var(--text-primary);
-        }
+html.dark .warn .head{
+color:#fcd34d;
+}
 
-        .terms-section-body p {
-            font-size: 14px;
-            color: var(--text-secondary);
-            line-height: 1.7;
-        }
+html.dark .warn .head i{
+color:#fbbf24;
+}
 
-        .terms-section-body p strong {
-            color: var(--accent);
-        }
+html.dark .warn b{
+color:#fde68a;
+}
 
-        .terms-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
+/* LIST */
 
-        .terms-list li {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            font-size: 14px;
-            color: var(--text-secondary);
-            line-height: 1.7;
-            padding: 4px 0;
-            transition: transform 0.2s ease;
-        }
+ul{
+list-style:none;
+}
 
-        .terms-list li:hover {
-            transform: translateX(4px);
-        }
+li{
+display:flex;
+align-items:flex-start;
+gap:8px;
+background:var(--surface);
+border:1.5px solid var(--border);
+border-radius:6px;
+box-shadow:2px 2px 0 var(--shadow);
+padding:8px;
+margin-bottom:8px;
+font-size:9.5px;
+font-weight:500;
+color:var(--muted);
+transition:background .3s,border-color .3s;
+}
 
-        .terms-list li i {
-            font-size: 20px;
-            color: var(--success);
-            flex-shrink: 0;
-            margin-top: 2px;
-        }
+li p{
+flex:1;
+padding-top:1px;
+}
 
-        .terms-back-btn {
-            width: 100%;
-            padding: 15px;
-            background: linear-gradient(90deg, var(--accent), var(--accent-hover));
-            border: 2px solid var(--border);
-            border-radius: var(--radius);
-            color: #ffffff;
-            font-weight: 700;
-            font-size: 15px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            margin-top: 12px;
-            box-shadow: var(--shadow);
-            transition: all 0.2s ease;
-        }
+li b{
+color:var(--black);
+font-weight:800;
+}
 
-        .terms-back-btn:hover {
-            transform: translate(-3px, -3px);
-            box-shadow: 6px 6px 0 var(--border);
-        }
+.ic{
+flex:0 0 27px;
+height:27px;
+display:grid;
+place-items:center;
+border:1.5px solid var(--border);
+border-radius:5px;
+background:var(--purple);
+color:#fff;
+font-size:13px;
+box-shadow:1px 1px 0 var(--shadow);
+}
 
-        .terms-back-btn:active {
-            transform: translate(3px, 3px);
-            box-shadow: none;
-        }
+h3{
+font-size:12px;
+font-weight:900;
+letter-spacing:.2px;
+margin:15px 0 8px;
+display:flex;
+align-items:center;
+gap:7px;
+}
 
-        @media (max-width: 480px) {
-            .terms-header h1 {
-                font-size: 21px;
-            }
+h3::before{
+content:"";
+width:3px;
+height:14px;
+background:var(--purple);
+border-radius:2px;
+}
 
-            .terms-card {
-                padding: 16px;
-            }
+/* SCROLL ANIMATION */
 
-            .terms-section {
-                padding: 16px;
-            }
+.rv{
+opacity:0;
+transform:translateY(13px);
+transition:opacity .4s ease,transform .45s cubic-bezier(.2,1,.3,1);
+}
 
-            .terms-warning p,
-            .terms-note p,
-            .terms-list li {
-                font-size: 13px;
-            }
-        }
-    </style>
+.rv.on{
+opacity:1;
+transform:none;
+}
+
+/* BOTTOM BUTTON */
+
+.dock{
+position:fixed;
+left:0;
+right:0;
+bottom:0;
+z-index:10;
+padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+background:var(--surface);
+border-top:1.5px solid var(--border);
+box-shadow:0 -2px 0 var(--shadow);
+transition:background .3s,border-color .3s;
+}
+
+.dock button{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:6px;
+width:100%;
+max-width:460px;
+margin:0 auto;
+padding:8px;
+background:var(--purple);
+color:#fff;
+border:1.5px solid #7e22ce;
+border-radius:6px;
+box-shadow:2px 2px 0 var(--shadow);
+font-size:10px;
+font-weight:900;
+letter-spacing:.1px;
+}
+
+.dock button:active{
+transform:translate(2px,2px);
+box-shadow:none;
+}
+
+/* ANIMATION */
+
+@keyframes enter{
+from{opacity:0;transform:translateX(35px)}
+}
+
+@keyframes leave{
+to{opacity:0;transform:translateX(35px)}
+}
+
+@keyframes spin{
+to{transform:rotate(360deg)}
+}
+
+@keyframes float{
+50%{transform:translateY(-4px) rotate(3deg)}
+}
+
+@keyframes twinkle{
+50%{transform:scale(.5) rotate(90deg);opacity:.4}
+}
+
+@keyframes rip{
+to{transform:scale(2.5);opacity:0}
+}
+
+@media(prefers-reduced-motion:reduce){
+*{
+animation:none!important;
+transition:none!important;
+}
+.rv{
+opacity:1;
+transform:none;
+}
+}
+</style>
 </head>
+
 <body>
-    <div class="app-container">
-        
-        <div class="header">
-            <div class="logo-area">
-                <img src="image/logo/logo.jpg" alt="Logo" class="logo-img" onerror="this.src='https://placehold.co/36x36/ef4444/white?text=Y'" />
-                <div class="logo-text">YussXy<span>Store</span></div>
-            </div>
-            <div class="header-icons">
-                <button class="icon-btn" id="themeBtn">
-                    <i class="ri-moon-line" id="themeIcon"></i>
-                </button>
-                <button class="icon-btn" id="homeBtn">
-                    <i class="ri-home-4-line"></i>
-                </button>
-            </div>
-        </div>
 
-        <div class="main-content">
-            
-            <div class="terms-container">
-                
-                <div class="terms-header">
-                    <div class="terms-icon">
-                        <i class="ri-file-text-line"></i>
-                    </div>
-                    <h1>Ketentuan Layanan</h1>
-                    <p>Baca dengan seksama sebelum melakukan pembelian</p>
-                </div>
+<div class="app" id="app">
 
-                <div class="terms-card">
-                    <div class="terms-warning">
-                        <i class="ri-information-line"></i>
-                        <p>
-                            Dengan melakukan pembelian di <strong>YussXy Store</strong> maka Anda otomatis menyetujui semua ketentuan yang berlaku dibawah ini baik Anda baca maupun tidak.
-                        </p>
-                    </div>
-                    <div class="terms-note">
-                        <i class="ri-eye-line"></i>
-                        <p>
-                            Anda diharapkan membaca semua ketentuan layanan, petunjuk dan pengumuman yang ada di sini sebelum melakukan pembelian untuk memastikan Anda mengikuti setiap perubahan pada ketentuan layanan kedepannya.
-                        </p>
-                    </div>
-                </div>
+<header class="bar">
 
-                <div class="terms-section">
-                    <div class="terms-section-header">
-                        <i class="ri-price-tag-3-line"></i>
-                        <h2>Harga</h2>
-                    </div>
-                    <div class="terms-section-body">
-                        <p>
-                            Harga yang berlaku pada <strong>YussXy Store</strong> dapat berubah sewaktu-waktu tanpa pemberitahuan terlebih dahulu.
-                        </p>
-                    </div>
-                </div>
+<button class="ib" data-home aria-label="Kembali">
+<i class="ri-arrow-left-line"></i>
+</button>
 
+<h2>Ketentuan Layanan</h2>
 
+<button class="ib" id="theme" aria-label="Ganti tema">
+<i class="ri-sun-line"></i>
+</button>
 
+<div class="prog" id="prog"></div>
 
+</header>
 
-                <div class="terms-section">
-                    <div class="terms-section-header">
-                        <i class="ri-price-tag-3-line"></i>
-                        <h2>Harga</h2>
-                    </div>
-                    <div class="terms-section-body">
-                        <p>
-                            Harga yang berlaku pada <strong>YussXy Store</strong> dapat berubah sewaktu-waktu tanpa pemberitahuan terlebih dahulu.
-                        </p>
-                    </div>
-                </div>
+<section class="hero">
 
-                <div class="terms-section">
-                    <div class="terms-section-header">
-                        <i class="ri-service-line"></i>
-                        <h2>Layanan</h2>
-                    </div>
-                    <div class="terms-section-body">
-                        <ul class="terms-list">
-                            <li>
-                                <i class="ri-check-line"></i>
-                                <span>Suntik Sosmed hanya digunakan untuk membuat akun Instagram / TikTok / Whatsapp / Facebook Anda terlihat lebih populer saja.</span>
-                            </li>
-                            <li>
-                                <i class="ri-check-line"></i>
-                                <span>Kami tidak menjamin pengikut baru Anda berinteraksi dengan Anda, kami hanya menjamin bahwa Anda akan mendapatkan jumlah pengikut yang Anda beli.</span>
-                            </li>
-                            <li>
-                                <i class="ri-check-line"></i>
-                                <span>Kami tidak memberikan jaminan untuk setiap layanan akan bertahan selamanya, jumlah dapat berkurang sewaktu-waktu.</span>
-                            </li>
-                            <li>
-                                <i class="ri-check-line"></i>
-                                <span>Setiap pesanan tidak bisa dibatalkan begitu saja, kecuali dibatalkan oleh sistem/server. Pastikan link yang Anda masukkan sudah benar sesuai petunjuk.</span>
-                            </li>
-                            <li>
-                                <i class="ri-check-line"></i>
-                                <span>Jika tidak terjadi penambahan pada pesanan Anda selama 24 jam, silakan hubungi Admin dengan menyertakan <strong>ID Transaksi</strong> Anda.</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
+<div class="orbit">
+<div class="ring"></div>
 
+<img src="image/logo/logo.jpg" alt="Logo YussXy">
 
+<i class="star" style="top:-5px;right:4px">✦</i>
+<i class="star" style="bottom:-3px;left:5px;animation-delay:1.1s">✦</i>
+</div>
 
-                <button class="terms-back-btn" id="backToHome">
-                    <i class="ri-home-4-line"></i>
-                    Kembali ke Beranda
-                </button>
+<h1>Ketentuan Layanan</h1>
+<p>Baca dengan seksama sebelum melakukan pembelian</p>
 
-            </div>
+</section>
 
-        </div>
+<div class="card warn rv">
 
-    </div>
+<div class="head">
+<i class="ri-error-warning-line"></i>
+Persetujuan
+</div>
 
-    <script>
-        const themeBtn = document.getElementById('themeBtn');
-        const themeIcon = document.getElementById('themeIcon');
-        const sunIcon = 'ri-sun-line';
-        const moonIcon = 'ri-moon-line';
+Dengan melakukan pembelian di <b>YussXy Store</b> maka Anda otomatis menyetujui semua ketentuan yang berlaku dibawah ini baik Anda baca maupun tidak.
 
-        function updateThemeIcon() {
-            const isDark = document.documentElement.classList.contains('dark');
-            themeIcon.className = isDark ? moonIcon : sunIcon;
-        }
+</div>
 
-        updateThemeIcon();
+<div class="card rv">
 
-        themeBtn.addEventListener('click', () => {
-            const isDark = document.documentElement.classList.toggle('dark');
-            localStorage.setItem('theme', isDark ? 'dark' : 'light');
-            updateThemeIcon();
-        });
+<div class="head">
+<i class="ri-eye-line"></i>
+Perubahan
+</div>
 
-        document.getElementById('homeBtn').addEventListener('click', () => {
-            window.location.href = 'index.html';
-        });
+Anda diharapkan membaca semua ketentuan layanan, petunjuk dan pengumuman yang ada di sini sebelum melakukan pembelian untuk memastikan Anda mengikuti setiap perubahan pada ketentuan layanan kedepannya.
 
-        document.getElementById('backToHome').addEventListener('click', () => {
-            window.location.href = 'index.html';
-        });
+</div>
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('reveal');
-                }
-            });
-        }, { threshold: 0.1 });
+<div class="card rv">
 
-        document.querySelectorAll('.terms-section').forEach(el => {
-            observer.observe(el);
-        });
-    </script>
+<div class="head">
+<i class="ri-price-tag-3-line"></i>
+Harga
+</div>
+
+Harga yang berlaku pada <b>YussXy Store</b> dapat berubah sewaktu-waktu tanpa pemberitahuan terlebih dahulu.
+
+</div>
+
+<h3>Layanan</h3>
+
+<ul>
+
+<li class="rv">
+<span class="ic">
+<i class="ri-rocket-2-line"></i>
+</span>
+<p>Suntik Sosmed hanya digunakan untuk membuat akun Instagram / TikTok / Whatsapp / Facebook Anda terlihat lebih populer saja.</p>
+</li>
+
+<li class="rv">
+<span class="ic">
+<i class="ri-group-line"></i>
+</span>
+<p>Kami tidak menjamin pengikut baru Anda berinteraksi dengan Anda, kami hanya menjamin bahwa Anda akan mendapatkan jumlah pengikut yang Anda beli.</p>
+</li>
+
+<li class="rv">
+<span class="ic">
+<i class="ri-timer-line"></i>
+</span>
+<p>Kami tidak memberikan jaminan untuk setiap layanan akan bertahan selamanya, jumlah dapat berkurang sewaktu-waktu.</p>
+</li>
+
+<li class="rv">
+<span class="ic">
+<i class="ri-lock-line"></i>
+</span>
+<p>Setiap pesanan tidak bisa dibatalkan begitu saja, kecuali dibatalkan oleh sistem/server. Pastikan link yang Anda masukkan sudah benar sesuai petunjuk.</p>
+</li>
+
+<li class="rv">
+<span class="ic">
+<i class="ri-customer-service-2-line"></i>
+</span>
+<p>Jika tidak terjadi penambahan pada pesanan Anda selama 24 jam, silakan hubungi Admin dengan menyertakan <b>ID Transaksi</b> Anda.</p>
+</li>
+
+</ul>
+
+</div>
+
+<div class="dock">
+<button data-home>
+<i class="ri-home-4-line"></i>
+Kembali ke Beranda
+</button>
+</div>
+
+<script>
+(function(){
+
+var app=document.getElementById('app');
+var theme=document.getElementById('theme');
+var prog=document.getElementById('prog');
+
+function setTheme(dark){
+
+document.documentElement.classList.toggle('dark',dark);
+
+theme.innerHTML=dark
+?'<i class="ri-moon-line"></i>'
+:'<i class="ri-sun-line"></i>';
+
+var meta=document.querySelector('meta[name="theme-color"]');
+
+if(meta){
+meta.content=dark?'#171a21':'#fcfcfc';
+}
+
+}
+
+function syncTheme(){
+setTheme(localStorage.getItem('theme')!=='light');
+}
+
+syncTheme();
+
+theme.addEventListener('click',function(){
+
+var dark=!document.documentElement.classList.contains('dark');
+
+localStorage.setItem('theme',dark?'dark':'light');
+
+setTheme(dark);
+
+});
+
+window.addEventListener('storage',function(e){
+
+if(e.key==='theme'){
+syncTheme();
+}
+
+});
+
+document.querySelectorAll('[data-home]').forEach(function(btn){
+
+btn.addEventListener('click',function(){
+
+app.classList.add('leave');
+
+setTimeout(function(){
+location.href='index.html';
+},220);
+
+});
+
+});
+
+window.addEventListener('pageshow',function(){
+app.classList.remove('leave');
+syncTheme();
+});
+
+document.querySelectorAll('button').forEach(function(btn){
+
+btn.addEventListener('pointerdown',function(e){
+
+var box=btn.getBoundingClientRect();
+var size=Math.max(box.width,box.height);
+
+var dot=document.createElement('span');
+
+dot.className='rip';
+
+dot.style.cssText=
+'width:'+size+'px;height:'+size+'px;left:'+
+(e.clientX-box.left-size/2)+'px;top:'+
+(e.clientY-box.top-size/2)+'px';
+
+btn.appendChild(dot);
+
+setTimeout(function(){
+dot.remove();
+},500);
+
+});
+
+});
+
+var observer=new IntersectionObserver(function(entries){
+
+entries.filter(function(e){
+return e.isIntersecting;
+}).forEach(function(e,i){
+
+e.target.style.transitionDelay=i*70+'ms';
+
+e.target.classList.add('on');
+
+observer.unobserve(e.target);
+
+});
+
+});
+
+document.querySelectorAll('.rv').forEach(function(el){
+observer.observe(el);
+});
+
+function updateProgress(){
+
+var max=document.documentElement.scrollHeight-innerHeight;
+
+prog.style.transform='scaleX('+(max>0?scrollY/max:1)+')';
+
+}
+
+window.addEventListener('scroll',updateProgress,{passive:true});
+
+window.addEventListener('resize',updateProgress);
+
+updateProgress();
+
+['contextmenu','copy','cut','selectstart','dragstart','gesturestart'].forEach(function(type){
+
+document.addEventListener(type,function(e){
+e.preventDefault();
+});
+
+});
+
+document.addEventListener('keydown',function(e){
+
+var key=e.key.toLowerCase();
+var mod=e.ctrlKey||e.metaKey;
+
+if(key==='f5'||key==='f12'||
+(mod&&['r','c','x','a','s','u','p'].indexOf(key)>-1)||
+(mod&&e.shiftKey&&['i','j','c'].indexOf(key)>-1)){
+
+e.preventDefault();
+
+}
+
+});
+
+})();
+</script>
 
 </body>
 </html>
